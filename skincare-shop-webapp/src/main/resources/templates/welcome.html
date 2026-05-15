@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to Skincare Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css(v=2)}">
+    <style>
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            width: 100%;
+            padding: 100px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-logo">Skincare✨</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="/shop">Shop</a></li>
+            <li><a href="#find-us">Find Us</a></li>
+            <li><a href="/dashboard" class="nav-login">Login</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" style="display: flex; align-items: center; justify-content: center; min-height: 85vh; padding: 20px;">
+        <div class="hero" style="max-width: 1100px; text-align: center; animation: scaleIn 1s ease-out;">
+            <h1 style="font-size: 3.5rem; margin-bottom: 20px; animation: fadeInDown 0.8s ease-out 0.2s backwards;">Glow Like Never Before</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; color: #555; max-width: 700px; margin-left: auto; margin-right: auto; animation: fadeInUp 0.8s ease-out 0.4s backwards;">Discover our premium selection of skincare products designed to give you that glowing, healthy skin.</p>
+            <a href="/shop" class="btn" style="padding: 15px 40px; font-size: 1.1rem; animation: fadeInUp 0.8s ease-out 0.6s backwards;">Start Shopping</a>
+        </div>
+    </section>
+
+    <section id="products" style="padding: 60px 20px; background: #f9f9f9;">
+        <div class="container" style="background: transparent; box-shadow: none; max-width: 1200px;">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-gallery" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div th:each="product : ${featuredProducts}" class="product-card">
+                    <img th:if="${product.image != null and !product.image.isEmpty()}" th:src="${product.image}" alt="Product image">
+                    <div th:unless="${product.image != null and !product.image.isEmpty()}" class="no-img" style="width: 100%; height: 200px;">No Image</div>
+                    <div class="product-card-body">
+                        <h3 th:text="${product.name}">Product Name</h3>
+                        <p th:text="${product.description}" style="font-size: 14px; color: #666; height: 40px; overflow: hidden; margin-bottom: 10px;">Description</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div class="product-card-price" th:text="${'$' + product.price}">$0.00</div>
+                            <span th:if="${product.stock > 0}" style="color: #2da44e; font-size: 0.8rem; font-weight: 600;">In Stock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="/shop" class="btn btn-secondary">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div th:each="service : ${services}" class="service-card">
+                <img th:if="${service.imagePath}" th:src="${service.imagePath}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                <h3 th:text="${service.title}">Skin Analysis</h3>
+                <p th:text="${service.description}">Personalized consultation to understand your skin type and needs.</p>
+            </div>
+
+
+        </div>
+    </section>
+
+    <section id="find-us">
+        <h2 class="section-title">Find Us</h2>
+        <div class="find-us-container">
+            <div class="map-placeholder">
+                [ Map Location Placeholder ]
+            </div>
+            <div class="contact-info">
+                <h3>Visit Our Store</h3>
+                <p>123 Beauty Avenue, Glow City</p>
+                <p><strong>Open:</strong> Mon - Sat: 9am - 7pm</p>
+                <p><strong>Email:</strong> hello@skincareshop.com</p>
+                <p><strong>Phone:</strong> (555) 123-4567</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: #888;">
+        <p>&copy; 2026 Skincare Shop. All rights reserved.</p>
+    </footer>
+</body>
+</html>

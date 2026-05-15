@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Skincare Shop - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css(v=2)}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-logo">Skincare✨ Admin</a>
+        <ul class="nav-links">
+            <li><a href="/dashboard" style="color: var(--primary-color); border-bottom: 2px solid var(--primary-color);">Products</a></li>
+            <li><a href="/services">Manage Services</a></li>
+            <li><a href="/">View Site</a></li>
+            <li><form th:action="@{/logout}" method="post" style="margin: 0;">
+                <button type="submit" style="background:none; border:none; color:var(--text-color); font-weight:600; cursor:pointer; font-family:inherit; font-size:16px;">Logout</button>
+            </form></li>
+        </ul>
+    </nav>
+
+    <div class="container" style="animation: scaleIn 0.8s ease-out;">
+        <h1>Inventory Management Dashboard</h1>
+        <p style="margin-bottom: 30px; color: var(--text-color); opacity: 0.8;">Manage your shop's inventory beautifully.</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <a th:href="@{/add}" class="btn">Add New Product</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Featured</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="product : ${products}">
+                    <td>
+                        <img th:if="${product.image != null and !product.image.isEmpty()}" th:src="${product.image}" class="product-img" alt="Product Image">
+                        <div th:unless="${product.image != null and !product.image.isEmpty()}" class="no-img">No Img</div>
+                    </td>
+                    <td th:text="${product.name}" style="font-weight: 600;">Name</td>
+                    <td th:text="${'$' + product.price}" style="color: var(--primary-color); font-weight: bold;">Price</td>
+                    <td>
+                        <span th:text="${product.stock}"></span>
+                        <span th:if="${product.stock <= 5}" style="color: red; font-size: 12px; margin-left: 5px;">(Low)</span>
+                    </td>
+                    <td>
+                        <span th:if="${product.isFeatured}" style="background-color: var(--accent-color); color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px;">Yes</span>
+                        <span th:unless="${product.isFeatured}">No</span>
+                    </td>
+                    <td class="actions">
+                        <a th:href="@{/edit/{id}(id=${product.id})}">Edit</a>
+                        <a th:href="@{/delete/{id}(id=${product.id})}" class="delete" onclick="return confirm('Are you sure you want to delete this product?');">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
